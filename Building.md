@@ -14,12 +14,12 @@ Or directly packaged with different package managers:
 ## Source package
 To retrieve the source package go to the [downloads](https://googledrive.com/host/0B3fBvzttpiiSMTdoaVExWWNsRjg/) page and download the file named:
 ```
-libewf-alpha-<version>.tar.gz
+libewf-experimental-<version>.tar.gz
 ```
 
 To extract the source package run:
 ```
-tar xfv libewf-alpha-<version>.tar.gz
+tar xfv libewf-experimental-<version>.tar.gz
 ```
 
 This will create the source directory:
@@ -32,7 +32,17 @@ libewf-<version>
 
 **If you are not developing it is recommended that you download a source package instead.**
 
-To retrieve the source from the git repository make sure to install: git, aclocal, autoconf, automake, autopoint, gettextize, libtoolize, pkg-config, flex and byacc.
+To retrieve the source from the git repository make sure to install:
+* git
+* aclocal
+* autoconf
+* automake
+* autopoint or gettextize
+* libtoolize
+* pkg-config
+* flex
+* byacc
+
 
 To download and prepare the source for building run:
 ```
@@ -150,8 +160,12 @@ libewf/.libs/cygewf-0.dll
 ```
 And the following executables:
 ```
+ewftools/.libs/ewfaqcuire.exe
+ewftools/.libs/ewfaqcuirestream.exe
+ewftools/.libs/ewfexport.exe
 ewftools/.libs/ewfinfo.exe
 ewftools/.libs/ewfmount.exe
+ewftools/.libs/ewfverify.exe
 ```
 
 
@@ -277,8 +291,12 @@ libewf/.libs/libewf-1.dll
 
 And the following executables:
 ```
+ewftools/.libs/ewfaqcuire.exe
+ewftools/.libs/ewfaqcuirestream.exe
+ewftools/.libs/ewfexport.exe
 ewftools/.libs/ewfinfo.exe
 ewftools/.libs/ewfmount.exe
+ewftools/.libs/ewfverify.exe
 ```
 
 
@@ -324,7 +342,7 @@ mount C:\\MinGW /mingw
 
 To build use:
 ```
-tar xfv libewf-alpha-<version>.tar.gz
+tar xfv libewf-experimental-<version>.tar.gz
 cd libewf-<version>/
 CPPFLAGS=-DWINVER=0x0501 ./configure --prefix=/mingw
 make
@@ -542,7 +560,7 @@ yum install rpm-build zlib-devel bzip2-devel openssl-devel fuse-devel python-dev
 
 To build:
 ```
-mv libewf-alpha-<version>.tar.gz libewf-<version>.tar.gz
+mv libewf-experimental-<version>.tar.gz libewf-<version>.tar.gz
 rpmbuild -ta libewf-<version>.tar.gz
 ```
 

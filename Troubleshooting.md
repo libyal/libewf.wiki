@@ -74,7 +74,7 @@ make
 
 Run the crashing tool with a debugger, e.g.:
 ```
-gdb --ex r --args 
+gdb --ex r --args ewfinfo image.E01
 ```
 
 Generate a back trace:
