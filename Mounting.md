@@ -11,7 +11,7 @@ To build ewfmount see [Building](https://github.com/libyal/libewf/wiki/Building)
 # Mounting
 To mount an EWF image:
 ```
-ewfmountNone image.E01 /mnt/ewfimage/
+ewfmount image.E01 /mnt/ewfimage/
 ```
 
 This will expose a device file that provides the RAW storage media data contained in the EWF image.
@@ -43,13 +43,13 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the ewfmount -X option:
 ```
-ewfmount -X allow_rootNone image.E01 /mnt/ewfimage/
+ewfmount -X allow_root image.E01 /mnt/ewfimage/
 ```
 
 ## Windows
 To mount an EWF image on Windows:
 ```
-ewfmountNone image.E01 x:
+ewfmount image.E01 x:
 ```
 
 At the moment the ewfmount keeps a hold on the console.
