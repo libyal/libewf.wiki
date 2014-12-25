@@ -19,7 +19,7 @@ ewf_handle.open(["image.E01"])
 ewf_handle.close()
 ```
 
-**Note that the explicit call to close is not required.**
+The explicit call to ewf_handle.close() is not required.
 
 ewf_handle.open() requires a list of all 
 the necessary filenames. You can use the pyewf.glob() to 
@@ -44,7 +44,7 @@ ewf_handle.open_file_objects([file_object])
 ewf_handle.close()
 ```
 
-**Note that the explicit call to close is not required.**
+The explicit call to ewf_handle.close() is not required.
 
 ewf_handle.open_file_objects() requires a 
 list of all the necessary file objects.
