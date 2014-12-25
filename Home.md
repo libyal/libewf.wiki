@@ -53,7 +53,6 @@ The libewf package contains the following tools:
 
 For previous project contributions see:
 
-* [libewf on Google Code](https://code.google.com/p/libewf/)
 * [libewf on SourceForge](https://sourceforge.net/projects/libewf/)
 
 For more information see:

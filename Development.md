@@ -19,21 +19,16 @@ ewf_handle.open(["image.E01"])
 ewf_handle.close()
 ```
 
-**Note that self.ewf_handle.open() requires a list of all the segment filenames 
-in a set of EWF files e.g. ["image.E01", "image.E02", ...]. You can use the 
-glob to obtain a list of available EWF segment files from e.g. "image.E01".**
+**Note that the explicit call to close is not required.**
 
-To glob the EWF files:
+ewf_handle.open() requires a list of all 
+the necessary filenames. You can use the pyewf.glob() to 
+obtain a list of available filenames from "image.E01", e.g.
 ```
 filenames = pyewf.glob(filename)
-```
 
-And then provide it to self.ewf_handle.open() as:
+ewf_handle.open(filenames)
 ```
-self.ewf_handle.open(filenames)
-```
-
-**Note that the explicit call to close is not required.**
 
 ## Open handle using a file-like object
 ```
@@ -50,6 +45,9 @@ ewf_handle.close()
 ```
 
 **Note that the explicit call to close is not required.**
+
+ewf_handle.open_file_objects() requires a 
+list of all the necessary file objects.
 
 ## Combining pyewf with pytsk3
 ```
@@ -76,7 +74,7 @@ class ewf_Img_Info(pytsk3.Img_Info):
 
 ewf_handle = pyewf.handle()
 
-ewf_handle.open(["image.E01"])
+ewf_handle.open("image.E01")
 
 img_info = ewf_Img_Info(ewf_handle)
 
