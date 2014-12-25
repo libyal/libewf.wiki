@@ -25,7 +25,7 @@ ewf_handle.open() requires a list of all
 the necessary filenames. You can use the pyewf.glob() to 
 obtain a list of available filenames from "image.E01", e.g.
 ```
-filenames = pyewf.glob(filename)
+filenames = pyewf.glob("image.E01")
 
 ewf_handle.open(filenames)
 ```
