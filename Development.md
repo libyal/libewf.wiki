@@ -72,9 +72,11 @@ class ewf_Img_Info(pytsk3.Img_Info):
     return self._ewf_handle.get_media_size()
 
 
+filenames = pyewf.glob("image.E01")
+
 ewf_handle = pyewf.handle()
 
-ewf_handle.open("image.E01")
+ewf_handle.open(filenames)
 
 img_info = ewf_Img_Info(ewf_handle)
 
