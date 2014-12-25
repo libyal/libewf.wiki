@@ -1,11 +1,13 @@
 # Introduction
 The libewf source code can be build with different compilers:
+
 * Using GNU Compiler Collection (GCC)
   * Using Cygwin
 * Using Minimalist GNU for Windows (MinGW)
 * Using Microsoft Visual Studio
 
 Or directly packaged with different package managers:
+
 * Using Debian package tools (DEB)
 * Using RedHat package tools (RPM)
 * Using Mac OS X pkgbuild
@@ -33,6 +35,7 @@ libewf-<version>
 **If you are not developing it is recommended that you download a source package instead.**
 
 To retrieve the source from the git repository make sure to install:
+
 * git
 * aclocal
 * autoconf
@@ -64,6 +67,7 @@ sudo port install autoconf automake gettext libtool pkgconfig
 # Using GNU Compiler Collection (GCC)
 
 Before you build the libewf source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.
+
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
 * On a Mac OS X system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
 
@@ -73,6 +77,7 @@ Also make sure to have the following dependencies including source headers insta
 * libcrypto (part of OpenSSL) (optional but recommended)
 
 If you want to be able to use ewfmount, make sure that:
+
 * on a Linux system you have libfuse-dev (Debian-based) or fuse-devel (RedHat-based) installed.
 * on a Mac OS X system, you have OSXFuse (http://osxfuse.github.com/) installed.
 
@@ -115,11 +120,13 @@ To make a static library add --enable-shared=no to configure, .e.g:
 
 ## Static executables
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
+
 * glibc
 * zlib (for compressed image support)
 * bzip2 (for compressed version 2 image support)
 * libcrypto (part of OpenSSL) (optional but recommended, can be disabled by --with-openssl=no)
 * fuse (optional, can be disabled by --with-libfuse=no)
+
 
 To make static executables add --enable-static-executables=yes to configure, .e.g:
 ```
@@ -130,6 +137,7 @@ To make static executables add --enable-static-executables=yes to configure, .e.
 To compile the Python-bindings you'll need the Python development files.
 
 Make sure that on:
+
 * a Linux machine, you have python-dev (Debian-based) or python-devel (RedHat-based) installed.
 * a Mac OS X machine, XCode if you're using a different Python source tree see Mac OS X notes below.
 
@@ -140,6 +148,7 @@ Adding --enable-python when running ./configure will enable the Python-bindings 
 
 ## Cygwin
 If you want to use Cygwin to build libewf make sure to have the following packages installed:
+
 * autoconf
 * automake
 * binutils
@@ -173,6 +182,7 @@ ewftools/.libs/ewfverify.exe
 Make sure you use define LIBEWF_DLL_IMPORT before including <libewf.h>.
 
 To be able to use the DLL on other systems than the build system you'll also need to provide:
+
 * cygwin1.dll
 
 ## Mac OS X
@@ -352,6 +362,7 @@ make
 Make sure you use define LIBEWF_DLL_IMPORT before including <libewf.h>.
 
 To be able to use the DLL on other systems than the build system you'll also need to provide:
+
 * libgcc_s_dw2-1.dll (or equivalent)
 
 ## Troubleshooting
@@ -378,6 +389,7 @@ Note that if you want to build libewf from source checked out of git with Visual
 You can create distribution package by running: "make dist".
 
 To compile libewf using Microsoft Visual Studio you'll need:
+
 * zlib (required for compressed image support)
 * bzip2 (required for compressed version 2 image support)
 * Windows Crypto API (libadvapi32) (optional but recommended)
@@ -490,6 +502,7 @@ express you'll need at least the 2010 version.
 ### Microsoft Visual Studio 2010
 First make sure to enabling 64-bit compilation support on Microsoft Visual
 Studio 2010 express. Since this can be a tedious process, some relevant links:
+
 * http://msdn.microsoft.com/en-us/library/vstudio/9yb4317s(v=vs.100).aspx
 * http://support.microsoft.com/kb/2519277
 
@@ -501,10 +514,10 @@ Configuration manager -> Active solution platform
 ```
 
 Select "```<New>```"
+
 * Type or select the new platform: "x64"
 * Copy settings from: "Win32"
 * Create new project platforms: enabled
-
 
 Additionally for every project change:
 ```
