@@ -14,7 +14,7 @@ Or directly packaged with different package managers:
 
 # Getting the source
 ## Source package
-To retrieve the source package go to the [downloads](https://googledrive.com/host/0B3fBvzttpiiSMTdoaVExWWNsRjg/) page and download the file named:
+To retrieve the source package go to the [downloads](https://github.com/libyal/libewf/releases) page and download the file named:
 ```
 libewf-experimental-<version>.tar.gz
 ```
@@ -63,6 +63,17 @@ Install the following packages:
 ```
 sudo port install autoconf automake gettext libtool pkgconfig
 ```
+
+### Microsoft Visual Studio
+Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'll need to use the Windows PowerShell scripts instead:
+```
+git clone https://github.com/libyal/libewf.git
+cd libewf\
+.\synclibs.ps1
+.\autogen.ps1
+```
+
+Check "appveyor.yml" to make sure there are additional PowerShell scripts you need to run.
 
 # Using GNU Compiler Collection (GCC)
 

@@ -2,10 +2,12 @@ libewf is a library to access the Expert Witness Compression Format (EWF).
 
 Project information:
 
+
 * Status: experimental
 * Licence: LGPLv3+
 
 Read or write supported EWF formats:
+
 
 * SMART .s01 (EWF-S01)
 * EnCase
@@ -14,10 +16,12 @@ Read or write supported EWF formats:
 
 Not supported:
 
+
 * .Ex01 (EWF2-Ex01) bzip2 compression (work in progress)
 * .Ex01 (EWF2-Ex01) encryption
 
 Read-only supported EWF formats:
+
 
 * Logical Evidence File (LEF)
   * .L01 (EWF-L01)
@@ -25,22 +29,26 @@ Read-only supported EWF formats:
 
 Other features:
 
+
 * empty-block compression
 * read/write access using delta (or shadow) files
 * write resume
 
 Work in progress:
 
+
 * Dokan library support (experimental)
 * Python bindings (including Python 3 support)
 * write EWF2-Ex01 support
+* Multi-threading support
 
 Planned:
 
+
 * write EWF-L01 and EWF2-Lx01 (long-term)
-* Multi-threading support
 
 The libewf package contains the following tools:
+
 
 * ewfacquire; which writes storage media data from devices and files to EWF files.
 * ewfacquirestream; which writes data from stdin to EWF files.
@@ -55,9 +63,12 @@ For previous project contributions see:
 
 * [libewf on SourceForge](https://sourceforge.net/projects/libewf/)
 
+For previous stable releases see:
+
+* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSMTdoaVExWWNsRjg/)
+
 For more information see:
 
 * [How to build from source](https://github.com/libyal/libewf/wiki/Building)
-* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSMTdoaVExWWNsRjg/)
-* [Documentation](https://googledrive.com/host/0B3fBvzttpiiSMTdoaVExWWNsRjg/)
+* [Downloads](https://github.com/libyal/libewf/releases)
 
