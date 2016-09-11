@@ -61,9 +61,11 @@ The libewf package contains the following tools:
 
 For previous project contributions see:
 
+
 * [libewf on SourceForge](https://sourceforge.net/projects/libewf/)
 
 For previous stable releases see:
+
 
 * [Downloads](https://googledrive.com/host/0B3fBvzttpiiSMTdoaVExWWNsRjg/)
 
