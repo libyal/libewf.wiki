@@ -12,12 +12,12 @@ To build ewfmount see [Building](https://github.com/libyal/libewf/wiki/Building)
 # Mounting
 To mount an EWF image:
 ```
-ewfmount image.E01 /mnt/ewfimage/
+ewfmount image.E01 /mnt/fuse
 ```
 
 This will expose a device file that provides the RAW storage media data contained in the EWF image.
 ```
-/mnt/ewfimage/ewf1
+/mnt/fuse/ewf1
 ```
 
 If you get the error:
@@ -28,7 +28,7 @@ No sub system to mount EWF.
 That means fuse was not detected when building the ewftools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-## Why is /mnt/ewfimage/ not accessible as root
+## Why is /mnt/fuse not accessible as root
 By default fuse prevents root access to the mount point when an EWF image is mounted.
 To enable this functionality first check the fuse documentation.
 
@@ -44,7 +44,7 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the ewfmount -X option:
 ```
-ewfmount -X allow_root image.E01 /mnt/ewfimage/
+ewfmount -X allow_root image.E01 /mnt/fuse
 ```
 
 ## Windows
@@ -61,14 +61,14 @@ X:\EWF1
 ```
 
 # Unmounting
-You can unmount /mnt/ewfimage/ using umount:
+You can unmount /mnt/fuse using umount:
 ```
-umount /mnt/ewfimage/
+umount /mnt/fuse
 ```
 
 Or fusermount:
 ```
-fusermount -u /mnt/ewfimage/
+fusermount -u /mnt/fuse
 ```
 
 ## Windows
