@@ -63,7 +63,7 @@ The source from the git repository will not work without synchronizing the libra
 ### Debian/Ubuntu
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
-sudo apt install git autoconf automake autopoint libtool pkg-config flex byacc
+sudo apt-get install git autoconf automake autopoint libtool pkg-config flex bison
 ```
 
 ### macOS
@@ -207,39 +207,6 @@ To be able to use the DLL on other systems than the build system you'll also nee
 * cygwin1.dll
 
 ## macOS
-### Universal binary
-With XCode you can build a macOS universal binary to run on multiple architectures. The supported architectures and exact command differs per version of macOS.
-
-#### Mac OS X 10.4
-E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.6
-E.g. on Mac OS X 10.6 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.7
-E.g. on Mac OS X 10.7 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
 ### libtoolize
 If you find that libtoolize is missing use glibtoolize instead.
 
@@ -271,7 +238,6 @@ To compile libewf using MinGW you'll need:
 * flex
 * byacc
 * MinGW build of zlib library and source headers (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
-* Windows Crypto API (libadvapi32) (optional but recommended)
 
 To build use:
 ```
@@ -414,7 +380,6 @@ You can create distribution package by running: "make dist".
 To compile libewf using Microsoft Visual Studio you'll need:
 
 * zlib (for DEFLATE compression support)
-* Windows Crypto API (libadvapi32)
 
 If you want to be able to use ewfmount you'll need Dokan library see the corresponding section below.
 Otherwise ignore or remove the dokan_dll and ewfmount Visual Studio project files.
@@ -440,18 +405,8 @@ Extract the contents of the zlib source distribution package to the directory co
 Normally the extracted zlib source directory will have a version number e.g. zlib-1.2.8, to remain version independent rename the directory to zlib.
 
 ## Dokan library
-Note that currently libewf only supports Dokan 0.6.0. There is work in progress to support later versions of Dokan.
-
-Get the Dokan installation from: https://github.com/dokan-dev/dokany/releases/tag/0.6.0 and install the driver.
-
-Get the source including patches.
-```
-git clone https://github.com/joachimmetz/dokan
-```
-
-The Visual Studio project files expect the source directory to be named dokan and located in the directory containing the libewf-```<version>``` directory.
-
-The Dokan library is now ready to be build from the libewf Visual Studio solution file and will be named dokan.dll.
+Get the Dokan from: http://dokan-dev.github.io and install the library and
+driver.
 
 ## Python-bindings
 To compile the pyewf Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
@@ -560,7 +515,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libewf using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev flex byacc zlib1g-dev libssl-dev libfuse-dev python-all-dev python3-all-dev
+sudo apt-get install build-essential debhelper fakeroot autotools-dev flex bison zlib1g-dev libssl-dev libfuse-dev python-all-dev python3-all-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -588,7 +543,7 @@ sudo dpkg -i libewf_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libewf using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build flex byacc zlib-devel openssl-devel fuse-devel python-devel python3-devel
+dnf install rpm-build flex byacc zlib-devel openssl-devel fuse-devel python-devel python3-devel
 ```
 
 To build:
@@ -638,7 +593,7 @@ This is not the case when you use:
 
 You can check the library paths in the dylib by running:
 ```
-otool -LT tmp/usr/lib/libewf.1.dylib
+otool -LT tmp/usr/lib/libewf.3.dylib
 ```
 
 After running "make install" the binaries are installed in:
@@ -649,7 +604,7 @@ $PWD/tmp/
 If you are planning to distribute libewf.pkg make sure it contains a copy of LGPL license:
 ```
 mkdir -p $PWD/tmp/usr/share/doc/libewf
-cp AUTHORS COPYING NEWS README $PWD/tmp/usr/share/doc/libewf
+cp AUTHORS COPYING COPYING.LESSER NEWS README $PWD/tmp/usr/share/doc/libewf
 ```
 
 To create the package (directory):

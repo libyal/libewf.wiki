@@ -1,5 +1,5 @@
 # Introduction
-To mount an EWF image you can use ewfmount.
+To mount an Expert Witness Compression Format (EWF) image file you can use ewfmount.
 
 There is support for the following back-ends:
 
@@ -27,6 +27,20 @@ No sub system to mount EWF.
 
 That means fuse was not detected when building the ewftools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
+
+If your operating system supports loop devices, such as Linux, mount can be used
+to mount the device file as a loop device:
+```
+mount -o loop,ro,offset=${OFFSET} /mnt/fuse/ewf1 /mnt/file_system
+```
+
+Make sure to define ${OFFSET} to contan the byte offset, relative to the start
+of the device file, of the start of the file system.
+
+On Mac OS hdiutil can be used to mount the device file:
+```
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/ewf1
+```
 
 ## Why is /mnt/fuse not accessible as root
 By default fuse prevents root access to the mount point when an EWF image is mounted.
