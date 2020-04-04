@@ -95,6 +95,7 @@ Also make sure to have the following dependencies including source headers insta
 * flex
 * byacc
 * zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
+* bzip2 (required for bzip2 compression support)
 * libcrypto (part of OpenSSL) (optional but recommended, can be disabled by --with-openssl=no)
 
 If you want to be able to use ewfmount, make sure that:
@@ -144,6 +145,7 @@ Some distributions provide separate packages for static versions of libraries. M
 
 * glibc
 * zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
+* bzip2 (required for bzip2 compression support)
 * libcrypto (part of OpenSSL) (optional but recommended, can be disabled by --with-openssl=no)
 * fuse (optional, can be disabled by --with-libfuse=no)
 
@@ -180,7 +182,8 @@ If you want to use Cygwin to build libewf make sure to have the following packag
 * flex
 * byacc
 * zlib-devel (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
-* openssl-devel (optional but recommended, can be disabled by --with-openssl=no)
+* bzip2-devel (required for bzip2 compression support)
+* libssl-devel (optional but recommended, can be disabled by --with-openssl=no)
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
 ```
@@ -238,6 +241,7 @@ To compile libewf using MinGW you'll need:
 * flex
 * byacc
 * MinGW build of zlib library and source headers (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
+* MinGW build of bzip2 library and source headers (required for bzip2 compression support)
 
 To build use:
 ```
@@ -380,6 +384,7 @@ You can create distribution package by running: "make dist".
 To compile libewf using Microsoft Visual Studio you'll need:
 
 * zlib (for DEFLATE compression support)
+* bzip2 (required for bzip2 compression support)
 
 If you want to be able to use ewfmount you'll need Dokan library see the corresponding section below.
 Otherwise ignore or remove the dokan_dll and ewfmount Visual Studio project files.
@@ -462,6 +467,7 @@ To be able to use the DLL on other systems than the build system you'll also nee
 * the Microsoft Visual C++ Run-Time DLL (part of the Visual C++ Redistributable package)
 libewf.dll is dependent on:
 * zlib.dll
+* bzip2.dll
 
 These DLLs can be found in the same directory as libewf.dll.
 
@@ -515,7 +521,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libewf using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt install build-essential debhelper fakeroot autotools-dev flex bison zlib1g-dev libssl-dev libfuse-dev python-all-dev python3-all-dev
+sudo apt install build-essential debhelper fakeroot autotools-dev flex bison zlib1g-dev bzip2-dev libssl-dev libfuse-dev python-dev python-setuptools python3-dev python3-setuptools
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -543,7 +549,7 @@ sudo dpkg -i libewf_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libewf using the RedHat package tools make sure you have the following packages installed:
 ```
-dnf install rpm-build flex byacc zlib-devel openssl-devel fuse-devel python-devel python3-devel
+dnf install rpm-build flex byacc zlib-devel bzip2-devel openssl-devel fuse-devel python-devel python3-devel
 ```
 
 To build:
