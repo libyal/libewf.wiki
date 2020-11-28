@@ -181,7 +181,8 @@ If you want to use Cygwin to build libewf make sure to have the following packag
 * automake
 * binutils
 * gcc-core
-* gettext
+* gcc-g++
+* gettext-devel
 * libiconv
 * libtool
 * make
@@ -189,7 +190,7 @@ If you want to use Cygwin to build libewf make sure to have the following packag
 * flex
 * byacc
 * zlib-devel (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
-* bzip2-devel (required for bzip2 compression support)
+* libbz2-devel (required for bzip2 compression support)
 * libssl-devel (optional but recommended, can be disabled by --with-openssl=no)
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
