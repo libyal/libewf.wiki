@@ -31,6 +31,8 @@ There are also multiple test profiles:
 * ewfexport
 * ewfexport_logical
 * ewfinfo
+* ewfinfo_logical
+* ewfinfo_logical_bodyfile
 * ewfverify
 * ewfverify_logical
 
